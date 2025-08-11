@@ -93,10 +93,30 @@ public class DualStopwatch
             {
                 lastProcessCheck = DateTime.UtcNow;
 
-                // look for pluto only
-                Process[] processes = Process.GetProcessesByName("plutonium-bootstrapper-win32");
+                // steam
+                Process[] processes = Process.GetProcessesByName("BlackOps");
+                int count = processes.Length;
 
-                if (processes.Length != 0)
+                // bgamer
+                if (count <= 0)
+                {
+                    processes = Process.GetProcessesByName("BGamerT5");
+                    count = processes.Length;
+                }
+
+                // pluto
+                if (count <= 0)
+                {
+                    processes = Process.GetProcessesByName("plutonium-bootstrapper-win32");
+                    count = processes.Length;
+                }
+
+                if (this.gameProcess != null && count <= 0)
+                {
+                    this.gameProcess = null;
+                }
+
+                if (count > 0)
                 {
                     this.gameProcess = processes[0];
                 }
